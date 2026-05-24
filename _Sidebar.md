@@ -4,10 +4,10 @@
 
 - [Home](./Home)
 - [Modelo de Classes](./Modelo-de-Classes)
-- [Histórias de Usuário](./Historias-de-Usuario)
-- [Regras de Negócio](./Regras-de-Negocio)
-- [Cenários BDD](./Cenarios-BDD)
-- [Política de Branching](./Politica-de-Branching)
+- [Histórias de Usuário](./Histórias-de-Usuário)
+- [Regras de Negócio](./Regras-de-Negócio)
+- [Cenários BDD](./Cenários-BDD)
+- [Política de Branching](./Política-de-Branching)
 
 ## Sprints
 
