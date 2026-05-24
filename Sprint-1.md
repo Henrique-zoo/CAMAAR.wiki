@@ -80,11 +80,11 @@ Os membros da equipe ficaram responsáveis pelos seguintes grupos de *Issues*/*U
 
 | Integrante | Matrícula | Responsabilidade na Sprint 1 |
 |---|---|---|
-| Nome do integrante 1 | Matrícula | Grupo 1 |
+| Pedro Freitas França | 232006028 | Grupo 1 |
 | Rafael Sapienza Pinheiro | 232006215 | Grupo 2 |
 | Henrique Morcelles Salum | 232003008 | Grupo 3 |
 | Henrique Marques Romeiro França | 242039130 | Grupo 4 |
-| Nome do integrante 5 | Matrícula | Grupo 5 |
+| Márcio Vieira dos Santos | 232029274 | Grupo 5 |
 
 ---
 
