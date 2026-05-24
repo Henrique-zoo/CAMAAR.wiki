@@ -198,55 +198,29 @@ O modelo completo está documentado na página:
 
 ## 10. Política de branching usada na Sprint 1
 
-O grupo adotou uma política de branching baseada em uma branch principal, uma branch de sprint e branches de funcionalidade.
+A Sprint 1 seguiu a política de branching definida para o projeto, baseada em uma branch de sprint e branches de funcionalidade.
 
-A branch principal do projeto é:
+A branch da sprint foi:
 
-```text
-main
-```
+`sprint-1`
 
-Para a Sprint 1, foi criada a branch:
-
-```text
-sprint-1
-```
-
-A partir da branch `sprint-1`, foram criadas branches de funcionalidade para os grupos de issues sob responsabilidade dos integrantes.
-
-Branches utilizadas na Sprint 1:
+As branches de funcionalidade utilizadas foram:
 
 | Branch | Responsável | Funcionalidades |
 |---|---|---|
 | `feature/importacao-sigaa` | Nome | Importação, atualização e cadastro inicial de usuários |
-| `feature/autenticacao-senhas` | Nome | Login, definição e redefinição de senha |
-| `feature/templates` | Nome | Criação, visualização, edição e remoção de templates |
-| `feature/formularios` | Nome | Criação e visualização de formulários |
+| `feature/autenticacao-senhas` | Rafael Sapienza | Login, definição e redefinição de senha |
+| `feature/templates` | Henrique Morcelles | Criação, visualização, edição e remoção de templates |
+| `feature/formularios` | Henrique Marques | Criação e visualização de formulários |
 | `feature/avaliacoes-relatorios` | Nome | Respostas, CSV e controle departamental |
 
-Fluxo adotado:
+O fluxo da sprint foi:
 
-```text
-main
-└── sprint-1
-    ├── feature/importacao-sigaa
-    ├── feature/autenticacao-senhas
-    ├── feature/templates
-    ├── feature/formularios
-    └── feature/avaliacoes-relatorios
-```
+`feature/<funcionalidade> → sprint-1 → EngSwCIC/CAMAAR/main`
 
-Ao final da sprint, as branches de funcionalidade foram integradas à branch `sprint-1`. Em seguida, o grupo abriu uma única Pull Request da branch `sprint-1` do fork para a branch `main` do repositório original.
+A política completa está documentada em:
 
-Fluxo final:
-
-```text
-feature/<funcionalidade> → sprint-1 → EngSwCIC/CAMAAR/main
-```
-
-A política completa está documentada na página:
-
-- [Política de Branching](./Politica-de-Branching)
+[Política de Branching](./Politica-de-Branching)
 
 ---
 
