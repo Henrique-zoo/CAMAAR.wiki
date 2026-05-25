@@ -52,6 +52,8 @@ Cada integrante deverá realizar commits próprios na branch da funcionalidade p
 
 Ao final da sprint, a branch `sprint-1`, contendo todas as funcionalidades e artefatos da entrega, será usada para abrir uma única Pull Request do grupo para a branch `main` do repositório original.
 
+> **Nota:** Após o merge dos _pull requests_ das _branches_ de funcionalidades nas _branches_ dos _sprints_, as de funcionalidades serão excluídas; a existência pregressa dessas branches pode ser verificada no histórico de pull requests.
+
 O fluxo de *branching* e *merging*/*pull-requesting* é:
 
 ```text
