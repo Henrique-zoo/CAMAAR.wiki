@@ -6,7 +6,7 @@ O CAMAAR é um sistema de apoio à avaliação de turmas. Ele permite que admini
 
 Participantes de turmas podem acessar o sistema, visualizar avaliações pendentes e responder aos formulários associados às turmas em que participam. O sistema também restringe o gerenciamento administrativo ao departamento de cada administrador.
 
-## Integrantes
+## Grupo 9 - Integrantes
 
 | Nome | Matrícula |
 |---|---|
