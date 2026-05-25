@@ -158,17 +158,6 @@ Os cenários completos estão documentados na página:
 
 - [Cenários BDD](./Cenarios-BDD)
 
-| Feature | Arquivo `.feature` | Caminho feliz | Caminho triste | Responsável |
-|---|---|---|---|---|
-| Importação de dados do SIGAA | `features/importar_dados_sigaa.feature` | Sim | Sim | Nome |
-| Autenticação e senhas | `features/autenticacao_senhas.feature` | Sim | Sim | Nome |
-| Gerenciamento de templates | `features/gerenciar_templates.feature` | Sim | Sim | Nome |
-| Gerenciamento de formulários | `features/gerenciar_formularios.feature` | Sim | Sim | Nome |
-| Avaliações e respostas | `features/avaliacoes_respostas.feature` | Sim | Sim | Nome |
-| Relatórios e CSV | `features/exportar_resultados_csv.feature` | Sim | Sim | Nome |
-
----
-
 ## 9. Modelo do sistema
 
 Durante a Sprint 1, o grupo elaborou um modelo inicial de classes/entidades para representar os principais conceitos do sistema.
