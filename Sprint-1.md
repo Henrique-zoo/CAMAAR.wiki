@@ -156,7 +156,7 @@ Os cenários BDD foram especificados usando Cucumber. Cada funcionalidade deve p
 
 Os cenários completos estão documentados na página:
 
-- [Cenários BDD](./Cenarios-BDD)
+- [Cenários BDD](./Cenários-BDD)
 
 ## 9. Modelo do sistema
 
@@ -197,11 +197,11 @@ As branches de funcionalidade utilizadas foram:
 
 | Branch | Responsável | Funcionalidades |
 |---|---|---|
-| `feature/importacao-sigaa` | Nome | Importação, atualização e cadastro inicial de usuários |
+| `feature/importacao-sigaa` | Pedro Freitas França | Importação, atualização e cadastro inicial de usuários |
 | `feature/autenticacao-senhas` | Rafael Sapienza | Login, definição e redefinição de senha |
 | `feature/templates` | Henrique Morcelles | Criação, visualização, edição e remoção de templates |
 | `feature/formularios` | Henrique Marques | Criação e visualização de formulários |
-| `feature/avaliacoes-relatorios` | Nome | Respostas, CSV e controle departamental |
+| `feature/avaliacoes-relatorios` | Márcio Vieira dos Santos | Respostas, CSV e controle departamental |
 
 O fluxo da sprint foi:
 
@@ -209,7 +209,7 @@ O fluxo da sprint foi:
 
 A política completa está documentada em:
 
-[Política de Branching](./Politica-de-Branching)
+[Política de Branching](./Política-de-Branching)
 
 ---
 
