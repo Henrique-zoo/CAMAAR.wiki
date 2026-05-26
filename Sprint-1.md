@@ -99,7 +99,7 @@ A fim de [benefício]
 ```
 
 As histórias completas estão documentadas na página:
-[Histórias de Usuário](./Historias-de-Usuario)
+[Histórias de Usuário](./Histórias-de-Usuário)
 
 Resumo das histórias consideradas:
 
