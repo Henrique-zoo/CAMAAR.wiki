@@ -40,7 +40,8 @@ features/
 │   └── responder_avaliacao.feature
 │
 ├── relatorios/
-│   └── exportar_resultados_csv.feature
+│   ├── exportar_resultados_csv.feature
+│   └── controle_departamental.feature
 │
 ├── step_definitions/
 │   ├── auth_steps.rb
