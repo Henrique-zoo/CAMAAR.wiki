@@ -101,12 +101,12 @@ Os cenários foram escritos seguindo os princípios de BDD:
 
 | Domínio | Arquivos `.feature` | Histórias relacionadas |
 |---|---|---|
-| SIGAA | `features/sigaa/importacao_dados.feature`, `features/sigaa/atualizacao_base.feature` | Importar dados, atualizar base, solicitar definição de senha para usuários importados |
+| SIGAA | `features/sigaa/importacao_dados.feature`, `features/sigaa/atualizacao_base.feature`, `solicitacao_definicao_senha.feature` | Importar dados, atualizar base, solicitar definição de senha para usuários importados |
 | Autenticação e senhas | `features/auth/login_usuario.feature`, `features/auth/definicao_senha.feature`, `features/auth/redefinicao_senha.feature` | Login, definição de senha, redefinição de senha |
 | Templates | `features/templates/criar_template.feature`, `features/templates/visualizar_templates.feature`, `features/templates/editar_deletar_template.feature` | Criar, visualizar, editar e deletar templates |
 | Formulários | `features/formularios/criar_formulario.feature`, `features/formularios/escolher_publico_alvo.feature`, `features/formularios/visualizar_formularios.feature` | Criar formulário, escolher público-alvo, visualizar formulários criados |
 | Avaliações | `features/avaliacoes/visualizar_formularios_pendentes.feature`, `features/avaliacoes/responder_avaliacao.feature` | Visualizar formulários não respondidos, responder questionário |
-| Relatórios | `features/relatorios/exportar_resultados_csv.feature` | Baixar resultados em CSV e validar permissões administrativas |
+| Relatórios | `features/relatorios/exportar_resultados_csv.feature`, `controle_departamental.feature` | Baixar resultados em CSV e validar permissões administrativas |
 
 ---
 
