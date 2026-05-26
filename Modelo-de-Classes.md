@@ -22,7 +22,7 @@ A entidade central do modelo é `Usuario`, que representa qualquer pessoa capaz 
 
 O administrador, portanto, não foi modelado como uma classe independente de `Usuario`, mas como um perfil associado ao usuário. Essa decisão evita duplicação de dados como nome, e-mail, senha e status de ativação, mantendo a autenticação centralizada em `Usuario`. O `PerfilAdmin` é usado para representar as permissões administrativas, como importar dados do SIGAA, criar templates, criar formulários, visualizar resultados e exportar dados em CSV.
 
-O modelo também representa a estrutura acadêmica por meio de `Departamento`, `Materia` e `Turma`. As participações em turmas são registradas por `ParticipacaoTurma`, indicando se o usuário participa daquela turma como docente ou discente.
+O modelo também representa a estrutura acadêmica por meio de `Departamento`, `Materia` e `Turma`. Um departamento possui matérias, e uma matéria possui turmas ofertadas em determinados anos e semestres. Assim, a turma não se liga diretamente ao departamento; essa relação é obtida por meio da matéria associada. As participações em turmas são registradas por `ParticipacaoTurma`, indicando se o usuário participa daquela turma como docente ou discente.
 
 A criação de avaliações é organizada por meio de `Template`, `Formulario`, `Questao` e `Opcao`. O template representa um modelo reutilizável de formulário; o formulário representa uma avaliação concreta criada a partir de um template e associada a uma turma; e as questões e opções representam o conteúdo respondido pelos participantes.
 
@@ -132,7 +132,7 @@ Relacionamentos:
 Regras associadas:
 
 - Apenas usuários com perfil administrativo podem criar templates e formulários.
-- Um administrador só pode gerenciar turmas do departamento ao qual está vinculado.
+- Um administrador só pode gerenciar turmas cujas matérias pertençam ao departamento ao qual está vinculado.
 
 Observação: pode ser que criemos uma figura de `SuperAdmin`, que não está necessariamente vinculado a um departamento, sendo capaz de administrar turmas de vários departamentos.
 ---
@@ -141,7 +141,7 @@ Observação: pode ser que criemos uma figura de `SuperAdmin`, que não está ne
 
 ### 5.1 `Departamento`
 
-Representa um departamento acadêmico.
+Representa um departamento acadêmico responsável por matérias e vinculado a perfis docentes e administrativos.
 
 Atributos:
 
@@ -154,15 +154,48 @@ Relacionamentos:
 
 | Relação | Multiplicidade | Descrição |
 |---|---:|---|
-| `Departamento` — `Turma` | `1 — 0..n` | Um departamento pode ter várias turmas. |
-| `Departamento` — `PerfilDocente` | `1 — 0..n` | Um departamento pode ter vários docentes. |
-| `Departamento` — `PerfilAdmin` | `1 — 0..n` | Um departamento pode ter vários administradores. |
+| `Departamento` — `Materia` | `1 — 0..n` | Um departamento pode ofertar várias matérias. |
+| `Departamento` — `PerfilDocente` | `1 — 0..n` | Um departamento pode ter vários docentes vinculados. |
+| `Departamento` — `PerfilAdmin` | `1 — 0..n` | Um departamento pode ter vários administradores vinculados. |
+
+Regras associadas:
+
+- Um departamento pode existir mesmo que ainda não possua matérias importadas.
+- A restrição departamental dos administradores é aplicada indiretamente às turmas por meio das matérias vinculadas ao departamento.
 
 ---
 
-### 5.2 `Turma`
+### 5.2 `Materia`
 
-Representa uma turma ofertada em determinado período.
+Representa uma matéria/disciplina acadêmica importada do SIGAA e vinculada a um departamento.
+
+Atributos:
+
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| `id` | `bigint` | Identificador da matéria. |
+| `codigo` | `string` | Código institucional da matéria. |
+| `nome` | `string` | Nome da matéria. |
+| `departamento_id` | `bigint` | Departamento responsável pela matéria. |
+
+Relacionamentos:
+
+| Relação | Multiplicidade | Descrição |
+|---|---:|---|
+| `Materia` — `Departamento` | `n — 1` | Cada matéria pertence a um departamento. |
+| `Materia` — `Turma` | `1 — 0..n` | Uma matéria pode possuir várias turmas ofertadas em diferentes períodos. |
+
+Regras associadas:
+
+- Uma matéria pertence a exatamente um departamento.
+- Uma matéria pode existir mesmo que não possua turmas cadastradas em determinado período.
+- O código da matéria deve ser único, ou ao menos único dentro do departamento, conforme o formato dos dados importados do SIGAA.
+
+---
+
+### 5.3 `Turma`
+
+Representa uma oferta concreta de uma matéria em determinado ano e semestre.
 
 Atributos:
 
@@ -172,15 +205,22 @@ Atributos:
 | `numero` | `string` | Número ou código da turma. |
 | `ano` | `integer` | Ano de oferta. |
 | `semestre` | `Semestre` | Semestre de oferta. |
-| `departamento_id` | `bigint` | Departamento associado à turma |
+| `materia_id` | `bigint` | Matéria associada à turma. |
 
 Relacionamentos:
 
 | Relação | Multiplicidade | Descrição |
 |---|---:|---|
-| `Turma` — `Departamento` | `1 — 0..n` | Uma turma é de uma matéria que está associada a um departamento. O sistema abstrai a noção de matéria, então a ligação é direta entre turma e departamento |
-| `Turma` — `ParticipacaoTurma` | `1 — 0..n` | Uma turma possui várias participações. |
-| `Turma` — `Formulario` | `1 — 0..1` | Uma turma pode possuir um formulário. |
+| `Turma` — `Materia` | `n — 1` | Cada turma pertence a uma matéria. |
+| `Turma` — `ParticipacaoTurma` | `1 — 0..n` | Uma turma possui várias participações de docentes e discentes. |
+| `Turma` — `Formulario` | `1 — 0..1` | Uma turma pode possuir um formulário de avaliação. |
+
+Regras associadas:
+
+- Uma turma deve estar associada a uma matéria.
+- O departamento de uma turma é obtido por meio da matéria associada: `turma.materia.departamento`.
+- Um administrador só pode gerenciar uma turma se o departamento da matéria da turma for o mesmo departamento do seu `PerfilAdmin`.
+- A combinação entre matéria, número da turma, ano e semestre deve identificar uma oferta específica.
 
 ---
 
@@ -484,7 +524,28 @@ Essa informação é necessária para definir quais formulários o usuário pode
 
 ---
 
-### 10.4 Separação entre `Template`, `Formulario` e `Avaliacao`
+### 10.4 `Materia` entre `Departamento` e `Turma`
+
+A classe `Materia` foi incluída entre `Departamento` e `Turma` para representar melhor o domínio acadêmico descrito nas histórias de usuário.
+
+As issues mencionam a importação de turmas, matérias e participantes do SIGAA. Por isso, o modelo separa a matéria, que representa a disciplina acadêmica, da turma, que representa uma oferta específica dessa matéria em determinado ano e semestre.
+
+Com essa decisão, a relação acadêmica fica organizada assim:
+
+| Relação | Significado |
+|---|---|
+| `Departamento` — `Materia` | Um departamento é responsável por várias matérias. |
+| `Materia` — `Turma` | Uma matéria pode ser ofertada em várias turmas. |
+
+A restrição de gerenciamento por departamento também passa por essa cadeia. Um administrador pode gerenciar uma turma somente quando:
+
+`turma.materia.departamento_id == perfil_admin.departamento_id`
+
+Essa modelagem evita armazenar `departamento_id` diretamente em `Turma`, reduzindo redundância e evitando inconsistências entre a matéria e a turma.
+
+---
+
+### 10.5 Separação entre `Template`, `Formulario` e `Avaliacao`
 
 O modelo separa três conceitos diferentes:
 
@@ -498,7 +559,7 @@ Essa separação permite que um template origine vários formulários e que cada
 
 ---
 
-### 10.5 Respostas textuais e objetivas
+### 10.6 Respostas textuais e objetivas
 
 Como as questões podem ser textuais ou de opções, a resposta foi modelada de modo flexível:
 
@@ -518,6 +579,8 @@ Algumas restrições devem ser garantidas pelo banco ou pela aplicação Rails:
 | Um usuário tem no máximo um perfil discente | Índice único em `perfis_discentes.usuario_id` |
 | Um usuário tem no máximo um perfil docente | Índice único em `perfis_docentes.usuario_id` |
 | Um usuário tem no máximo um perfil admin | Índice único em `perfis_admin.usuario_id` |
+| Uma matéria não deve se repetir pelo mesmo código | Índice único em `materias.codigo`, ou em `materias(departamento_id, codigo)` se o código for único apenas dentro do departamento |
+| Uma turma não deve se repetir para a mesma matéria, número, ano e semestre | Índice único em `turmas(materia_id, numero, ano, semestre)` |
 | Uma participação não deve se repetir para o mesmo usuário, turma e tipo | Índice único em `participacoes_turma(usuario_id, turma_id, tipo)` |
 | Uma participação só responde um formulário uma vez | Índice único em `avaliacoes(formulario_id, participacao_turma_id)` |
 | Uma avaliação possui no máximo uma resposta por questão | Índice único em `respostas(avaliacao_id, questao_id)` |
@@ -529,4 +592,4 @@ Algumas restrições devem ser garantidas pelo banco ou pela aplicação Rails:
 
 O modelo foi elaborado para representar as principais regras de negócio identificadas nas issues do projeto. Ele busca equilibrar clareza conceitual e viabilidade de implementação em Ruby on Rails.
 
-Algumas decisões, como manter `PerfilAdmin` como classe separada ou substituí-lo por um booleano em `Usuario`, podem ser ajustadas durante a implementação, desde que as regras de negócio sejam preservadas.
+Algumas decisões, como manter `PerfilAdmin` como classe separada ou substituí-lo por um booleano em `Usuario`, podem ser ajustadas durante a implementação, desde que as regras de negócio sejam preservadas. A inclusão de `Materia` torna explícita a diferença entre a disciplina acadêmica e suas turmas ofertadas, o que aproxima o modelo das issues que mencionam matérias importadas do SIGAA.
