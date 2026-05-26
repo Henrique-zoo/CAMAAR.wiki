@@ -23,7 +23,8 @@ features/
 │
 ├── sigaa/
 │   ├── importacao_dados.feature
-│   └── atualizacao_base.feature
+│   ├── atualizacao_base.feature
+│   └── solicitacao_definicao_senha.feature
 │
 ├── templates/
 │   ├── criar_template.feature
