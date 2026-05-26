@@ -299,7 +299,7 @@ Os cenários foram escritos seguindo os princípios de BDD:
 **Caminhos tristes:**
 
 - Administrador tenta acessar turma de outro departamento;
-- Administrador tenta exportar formulário sem permissão;
+- Administrador tenta baixar um arquivo CSV com respostas de um formulário de uma turma de outro departamento;
 - Usuário não administrador tenta baixar CSV.
 
 ---
