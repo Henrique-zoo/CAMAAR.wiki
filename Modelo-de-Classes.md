@@ -10,7 +10,7 @@ O modelo foi elaborado a partir das histórias de usuário do projeto, especialm
 
 ## 2. Diagrama de classes
 
-<img width="100%" alt="Diagrama de Classes" src="https://github.com/user-attachments/assets/58cbf3d6-6bd1-4c9f-b091-bd4aa3486162" />
+<img width="100%" alt="Diagrama de Classes" src="https://github.com/user-attachments/assets/282eac0e-9759-409e-9208-fdc5d0a6443f" />
 
 ---
 
