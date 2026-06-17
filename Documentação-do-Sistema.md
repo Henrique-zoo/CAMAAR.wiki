@@ -68,10 +68,10 @@ Ao acionar o botão **"Importar Dados do Sigaa"**, o sistema invoca a função `
 2. **Criação:** Inserem-se novos registros que ainda não existiam na importação anterior.
 3. **Remoção:** Deletam-se do sistema os registros que foram removidos do arquivo JSON.
 
-> 💡 **Observação:** Como a função realiza a leitura sempre do mesmo arquivo local (`db/usuarios_sigaa.json`), torna-se possível simular alterações, edições ou exclusões do SIGAA bastando editar este arquivo JSON e acionar novamente o comando de importação.
+> 💡 **Observação:** Como a função realiza a leitura sempre do mesmo arquivo local (`db/usuarios_sigaa.json`), torna-se possível simular alterações, edições ou exclusões do SIGAA, bastando editar este arquivo JSON e acionar novamente o comando de importação.
 
 ### Tolerância a Falhas e Resiliência
-A função de importação foi projetada para ser flexível e tolerantemente a falhas parciais:
+A função de importação foi projetada para ser flexível e tolerante a falhas parciais:
 * **Atualização Máxima:** Se o arquivo JSON contiver erros pontuais (por exemplo, um docente associado a um departamento inexistente), o sistema **não abortará** a operação. Serão salvos e atualizados todos os dados válidos possíveis.
 * **Feedback Visual:** Em caso de inconsistências, o sistema exibirá um alerta detalhado na tela indicando a exata natureza e localização do problema (ex: *"Aluno matriculado em turma inexistente"*). Em caso de sucesso integral, uma mensagem de êxito será exibida.
 
@@ -82,8 +82,8 @@ A função de importação foi projetada para ser flexível e tolerantemente a f
 No estado inicial, o sistema conta apenas com os administradores gerados no seed. Para a integração dos alunos do SIGAA ao ecossistema ativo, o seguinte fluxo é executado:
 
 ### Convites por E-mail (Ação do Admin)
-1. O administrador accesses a aba de gerenciamento e aciona a opção **"Enviar Solicitação de Cadastro"**.
-2. O sistema dispara e-mails automáticos contendo links parametrizados com tokens de segurança.
+1. O administrador acessa a aba de gerenciamento e aciona a opção **"Enviar Solicitação de Cadastro"**.
+2. O sistema dispara e-mails automáticos contendo links parametrizados com tokens de segurança para os alunos pendentes (não cadastrados).
 3. **Regra de Negócio (Escopo):** Um administrador restringe-se ao gerenciamento de turmas vinculadas ao próprio departamento. Portanto, os e-mails são disparados **apenas** para os alunos das turmas pertencentes ao departamento daquele administrador específico.
 4. O corpo do e-mail é padronizado com a seguinte informação: *"O administrador [Nome do Admin] está te convidando para realizar cadastro"*.
 
@@ -112,7 +112,7 @@ O sistema possui disparos de e-mail reais integrados à API da **Brevo**.
 
 Para as situações em que for adotada a abordagem recomendada de segurança (utilizando as credenciais criptografadas do Rails), torna-se necessário configurar os arquivos do ambiente.
 
-Se ao tentar editar as credenciais surgir o seguinte erro:
+Se, ao tentar editar as credenciais, surgir o seguinte erro:
 ```text
 Editing config/credentials.yml.enc...
 Couldn't decrypt config/credentials.yml.enc. Perhaps you passed the wrong key?
