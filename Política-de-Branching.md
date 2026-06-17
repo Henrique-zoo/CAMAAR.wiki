@@ -33,6 +33,7 @@ feature/templates
 feature/formularios
 feature/avaliacoes-relatorios
 ```
+Particularmente, na sprint 2, em alguns casos, foram criadas branches específicas para merging de branches de feature associadas, de forma a facilitar o merging dos pull requests.
 
 O fluxo adotado será:
 
@@ -45,12 +46,17 @@ main
     ├── feature/formularios
     └── feature/avaliacoes-relatorios
 └── sprint-2
+    ├── feature/criar-template
+    ├── feature/visualizar-templates
+    ├── feature/editar-deletar-template
+    ├── ...
+    └── integration/templates
 └── sprint-3
 ```
 
 Cada integrante deverá realizar commits próprios na branch da funcionalidade pela qual ficou responsável. Ao concluir sua parte, a branch de funcionalidade será integrada à branch da sprint por meio de Pull Request interna no fork do grupo.
 
-Ao final da sprint, a branch `sprint-1`, contendo todas as funcionalidades e artefatos da entrega, será usada para abrir uma única Pull Request do grupo para a branch `main` do repositório original.
+Ao final de cada sprint, a branch `sprint-n`, contendo todas as funcionalidades e artefatos da entrega, será usada para abrir uma única Pull Request do grupo para a branch `main` do repositório original.
 
 > **Nota:** Após o merge dos _pull requests_ das _branches_ de funcionalidades nas _branches_ dos _sprints_, as de funcionalidades serão excluídas; a existência pregressa dessas branches pode ser verificada no histórico de pull requests.
 
