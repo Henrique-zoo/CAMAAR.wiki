@@ -28,10 +28,10 @@ Na Sprint 2, a divisão foi ajustada para equilibrar melhor a carga de trabalho 
 
 | Grupo | Responsável | Responsabilidade na Sprint 2 | Histórias | Pontos |
 |---|---|---|---|---:|
-| Grupo 1 | Pedro Freitas França | Importação e atualização SIGAA | HU01, HU02, HU03 | 18 |
+| Grupo 1 | Henrique Marques Romeiro França | Importação e atualização SIGAA | HU01, HU02, HU03 | 18 |
 | Grupo 2 | Rafael Sapienza Pinheiro | Autenticação, senhas e permissões | HU04, HU05, HU06, HU16 | 16 |
 | Grupo 3 | Henrique Morcelles Salum | Templates | HU07, HU08, HU09 | 13 |
-| Grupo 4 | Henrique Marques Romeiro França | Formulários | HU10, HU11, HU12 | 14 |
+| Grupo 4 | Pedro Freitas França | Formulários | HU10, HU11, HU12 | 14 |
 | Grupo 5 | Márcio Vieira dos Santos | Avaliações e relatórios | HU13, HU14, HU15 | 18 |
 
 Essa divisão substitui, para fins de implementação da Sprint 2, a divisão temática original da Sprint 1. A mudança não altera o significado das histórias de usuário nem seus cenários BDD; ela apenas reorganiza a responsabilidade de implementação para distribuir melhor o esforço.
