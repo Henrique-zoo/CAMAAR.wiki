@@ -1,6 +1,6 @@
 # 📖 Documentação do Sistema e Guia de Configuração
 
-Esta documentação detalha o funcionamento do sistema, suas regras de negócio, a arquitetura de povoamento de dados e o guia prático para configuração de credenciais em ambiente de avaliação.
+Esta documentação é destinada a orientar os avaliadores no processo de configuração e validação do sistema. O documento reúne o guia prático para parametrização de credenciais em ambiente de testes, além de detalhar o funcionamento dos fluxos e a arquitetura de povoamento de dados adotada.
 
 ---
 
