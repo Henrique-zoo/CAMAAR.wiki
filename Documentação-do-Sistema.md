@@ -42,7 +42,7 @@ Ao acionar o botão **"Importar Dados do Sigaa"**, o sistema invoca a função `
 2. **Criação:** Inserem-se novos registros que ainda não existiam na importação anterior.
 3. **Remoção:** Deletam-se do sistema os registros que foram removidos do arquivo JSON.
 
-> 💡 **Observação:** Como a função realiza a leitura sempre do mesmo arquivo local (`db/usuarios_sigaa.json`), torna-se possível simular alterações, edições ou exclusões do SIGAA bastando editar este arquivo JSON e acionar novamente o comando de importação.
+> 💡 **Observação:** Como a função realiza a leitura sempre do mesmo arquivo local (`db/usuarios_sigaa.json`), torna-se possível simular alterações, edições ou exclusões do SIGAA, bastando editar este arquivo JSON e acionar novamente o comando de importação.
 
 ### Tolerância a Falhas e Resiliência
 A função de importação foi projetada para ser flexível e tolerante a falhas parciais:
@@ -86,7 +86,7 @@ O sistema possui disparos de e-mail reais integrados à API da **Brevo**.
 
 Para que o sistema consiga disparar e-mails utilizando a API do Brevo durante a avaliação, é necessária a configuração das credenciais criptografadas do Rails.
 
-Se ao tentar editar as credenciais surgir o seguinte erro:
+Se, ao tentar editar as credenciais, surgir o seguinte erro:
 ```text
 Editing config/credentials.yml.enc...
 Couldn't decrypt config/credentials.yml.enc. Perhaps you passed the wrong key?
