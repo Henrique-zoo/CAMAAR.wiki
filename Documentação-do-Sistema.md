@@ -4,7 +4,33 @@ Esta documentação é destinada a orientar os avaliadores no processo de config
 
 ---
 
-## 🛠️ 1. Povoamento Inicial e Arquitetura do Banco (Seeding)
+## 🚨 1. Instrução Crítica de Configuração da API (Aviso aos Avaliadores)
+
+Para o correto funcionamento do disparo de e-mails, faz-se necessária uma alteração pontual no arquivo `app/controllers/concerns/brevo_emailable.rb`, especificamente dentro da função `chamar_api_brevo`:
+
+```ruby
+def chamar_api_brevo(payload, contexto: "")
+    # A linha abaixo deve ser modificada para a validação
+    api_key = brevo_api_key
+    unless api_key.present?
+      Rails.logger.error "[BREVO] #{contexto} — Token de API não conf ..."
+```
+
+Existem duas abordagens possíveis para essa configuração durante a etapa de avaliação:
+
+* **Abordagem Direta (Apenas para Testes Rápidos):** Pode-se substituir a chamada `brevo_api_key` diretamente pela string contendo a chave gerada na Brevo:
+  ```ruby
+  api_key = "xkeysib-seu-token-longo-e-secreto-aqui"
+  ```
+* **Abordagem Recomendada (Segura):** Por boas práticas de segurança e para evitar a exposição de chaves em texto puro, recomenda-se substituir `brevo_api_key` pelo método nativo de credenciais do Rails:
+  ```ruby
+  api_key = Rails.application.credentials.dig(:brevo, :api_key)
+  ```
+  Caso seja escolhida a abordagem recomendada, deve-se seguir estritamente o passo a passo de configuração do arquivo `master.key` e do editor Nano detalhado na **Seção 7** deste documento.
+
+---
+
+## 🛠️ 2. Povoamento Inicial e Arquitetura do Banco (Seeding)
 
 Como o escopo original do projeto não previa uma História de Usuário (US) para a criação e cadastro de administradores, adotou-se uma abordagem pragmática de engenharia de software para garantir a segurança e a viabilidade do sistema.
 
@@ -16,7 +42,7 @@ Como o escopo original do projeto não previa uma História de Usuário (US) par
 
 ---
 
-## 🔐 2. Autenticação e Interface do Usuário
+## 🔐 3. Autenticação e Interface do Usuário
 
 ### Fluxo de Login
 * O login exige a inserção da **matrícula ou e-mail** junto com a **senha**.
@@ -31,7 +57,7 @@ Como o escopo original do projeto não previa uma História de Usuário (US) par
 
 ---
 
-## 🔄 3. Sincronização e Importação de Dados do SIGAA
+## 🔄 4. Sincronização e Importação de Dados do SIGAA
 
 Dentro da aba de Gerenciamento, o administrador possui o controle sobre a atualização da base de dados geral da aplicação.
 
@@ -42,21 +68,21 @@ Ao acionar o botão **"Importar Dados do Sigaa"**, o sistema invoca a função `
 2. **Criação:** Inserem-se novos registros que ainda não existiam na importação anterior.
 3. **Remoção:** Deletam-se do sistema os registros que foram removidos do arquivo JSON.
 
-> 💡 **Observação:** Como a função realiza a leitura sempre do mesmo arquivo local (`db/usuarios_sigaa.json`), torna-se possível simular alterações, edições ou exclusões do SIGAA, bastando editar este arquivo JSON e acionar novamente o comando de importação.
+> 💡 **Observação:** Como a função realiza a leitura sempre do mesmo arquivo local (`db/usuarios_sigaa.json`), torna-se possível simular alterações, edições ou exclusões do SIGAA bastando editar este arquivo JSON e acionar novamente o comando de importação.
 
 ### Tolerância a Falhas e Resiliência
-A função de importação foi projetada para ser flexível e tolerante a falhas parciais:
+A função de importação foi projetada para ser flexível e tolerantemente a falhas parciais:
 * **Atualização Máxima:** Se o arquivo JSON contiver erros pontuais (por exemplo, um docente associado a um departamento inexistente), o sistema **não abortará** a operação. Serão salvos e atualizados todos os dados válidos possíveis.
 * **Feedback Visual:** Em caso de inconsistências, o sistema exibirá um alerta detalhado na tela indicando a exata natureza e localização do problema (ex: *"Aluno matriculado em turma inexistente"*). Em caso de sucesso integral, uma mensagem de êxito será exibida.
 
 ---
 
-## 📧 4. Fluxo de Cadastro de Alunos, Convites e Redefinição
+## 📧 5. Fluxo de Cadastro de Alunos, Convites e Redefinição
 
 No estado inicial, o sistema conta apenas com os administradores gerados no seed. Para a integração dos alunos do SIGAA ao ecossistema ativo, o seguinte fluxo é executado:
 
 ### Convites por E-mail (Ação do Admin)
-1. O administrador acessa a aba de gerenciamento e aciona a opção **"Enviar Solicitação de Cadastro"**.
+1. O administrador accesses a aba de gerenciamento e aciona a opção **"Enviar Solicitação de Cadastro"**.
 2. O sistema dispara e-mails automáticos contendo links parametrizados com tokens de segurança.
 3. **Regra de Negócio (Escopo):** Um administrador restringe-se ao gerenciamento de turmas vinculadas ao próprio departamento. Portanto, os e-mails são disparados **apenas** para os alunos das turmas pertencentes ao departamento daquele administrador específico.
 4. O corpo do e-mail é padronizado com a seguinte informação: *"O administrador [Nome do Admin] está te convidando para realizar cadastro"*.
@@ -73,7 +99,7 @@ No estado inicial, o sistema conta apenas com os administradores gerados no seed
 
 ---
 
-## 📨 5. Integração de E-mails com Brevo e Testes (Aviso aos Corretores)
+## 📨 6. Integração de E-mails com Brevo e Testes (Aviso aos Corretores)
 
 O sistema possui disparos de e-mail reais integrados à API da **Brevo**. 
 
@@ -82,11 +108,11 @@ O sistema possui disparos de e-mail reais integrados à API da **Brevo**.
 
 ---
 
-## 🔐 6. Guia de Configuração para os Avaliadores: Rails Credentials com Editor NANO
+## 🔐 7. Guia de Configuração para os Avaliadores: Rails Credentials com Editor NANO
 
-Para que o sistema consiga disparar e-mails utilizando a API do Brevo durante a avaliação, é necessária a configuração das credenciais criptografadas do Rails.
+Para as situações em que for adotada a abordagem recomendada de segurança (utilizando as credenciais criptografadas do Rails), torna-se necessário configurar os arquivos do ambiente.
 
-Se, ao tentar editar as credenciais, surgir o seguinte erro:
+Se ao tentar editar as credenciais surgir o seguinte erro:
 ```text
 Editing config/credentials.yml.enc...
 Couldn't decrypt config/credentials.yml.enc. Perhaps you passed the wrong key?
@@ -130,7 +156,7 @@ chave_brevo = Rails.application.credentials.dig(:brevo, :api_key)
 ### 🚨 Checklist de Segurança Crucial (Evite Vazamentos)
 Antes de realizar qualquer commit ou envio ao repositório, deve-se verificar a segurança da chave mestra:
 1. Certificar-se de que o arquivo `.gitignore` contenha a seguinte linha:
-```text
+   ```text
    /config/master.key
    ```
 2. Executar `git status` no terminal. O arquivo `config/credentials.yml.enc` **deve** constar na lista de arquivos prontos para commit, enquanto o arquivo `config/master.key` **nunca** deve ser listado.
