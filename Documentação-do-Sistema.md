@@ -134,5 +134,3 @@ Antes de realizar qualquer commit ou envio, certifiquem-se de manter a chave mes
    /config/master.key
    ```
 2. Executem `git status` no seu terminal. O arquivo `config/credentials.yml.enc` **deve** aparecer pronto para ser commitado, mas o `config/master.key` **nunca** deve ser listado.
-
----
