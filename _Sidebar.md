@@ -3,7 +3,6 @@
 ## Projeto
 
 - [Home](./Home)
-- [Documentação do Sistema](./Documentação-do-Sistema)
 - [Modelo de Classes](./Modelo-de-Classes)
 - [Histórias de Usuário](./Histórias-de-Usuário)
 - [Regras de Negócio](./Regras-de-Negócio)
