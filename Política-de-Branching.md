@@ -84,4 +84,4 @@ O fluxo de *branching* e *merging*/*pull-requesting* é:
 - Cada integrante deve fazer seus próprios commits na branch da funcionalidade sob sua responsabilidade.
 - As branches de funcionalidade devem ser integradas à branch da sprint.
 - O grupo deve abrir apenas uma Pull Request final por sprint para o repositório original.
-- A branch da sprint não deve ser alterada após a abertura da Pull Request de entrega, exceto em caso de solicitação de correção.
+- A branch da sprint não deve ser alterada após a abertura da Pull Request de entrega.
