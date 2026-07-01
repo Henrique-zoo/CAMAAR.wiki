@@ -15,5 +15,6 @@
 - [Sprint 2](./Sprint-2)
   - [Documentação do Sistema](./Documentação-do-Sistema)
 - [Sprint 3](./Sprint-3)
+  - [Guia de Uso do CAMAAR](./Guia-de-Uso-do-CAMAAR)
 
 ---
